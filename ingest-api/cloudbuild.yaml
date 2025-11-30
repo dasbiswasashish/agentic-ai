@@ -1,0 +1,21 @@
+steps:
+  # Step 1: Build Docker image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "us-central1-docker.pkg.dev/agentic-ingest/ingest-repo/ingest-agent:latest",
+        ".",
+      ]
+
+  # Step 2: Push Docker image to Artifact Registry
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "push",
+        "us-central1-docker.pkg.dev/agentic-ingest/ingest-repo/ingest-agent:latest",
+      ]
+
+images:
+  - "us-central1-docker.pkg.dev/agentic-ingest/ingest-repo/ingest-agent:latest"
